@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import io from 'socket.io-client';
 import './App.css';
 
-const API_URL = 'http://localhost:5000/api';
-const socket = io('http://localhost:5000');
+const BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const API_URL = `${BASE_URL}/api`;
+const socket = io(BASE_URL);
 
 const getToken = () => localStorage.getItem('token');
 const getUser = () => JSON.parse(localStorage.getItem('user') || '{}');
@@ -461,7 +462,7 @@ function ProviderModal({ provider, onClose, user }) {
                   <span className="icon" style={{fontSize: '1.2rem'}}>
                     {item.fileType === 'pdf' ? '📄' : item.fileType === 'video' ? '🎥' : item.fileType === 'audio' ? '🎵' : item.fileType === 'image' ? '🖼️' : '📁'}
                   </span>
-                  <a href={`http://localhost:5000${item.url}`} target="_blank" rel="noreferrer" style={{marginLeft: '0.75rem', color: '#4f46e5', textDecoration: 'none', fontWeight: '500'}}>
+                  <a href={`${BASE_URL}${item.url}`} target="_blank" rel="noreferrer" style={{marginLeft: '0.75rem', color: '#4f46e5', textDecoration: 'none', fontWeight: '500'}}>
                     {item.name}
                   </a>
                 </div>
@@ -870,7 +871,7 @@ function SkillsPage({ user }) {
     setUploadLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/upload', {
+      const response = await fetch(`${API_URL}/upload`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -993,7 +994,7 @@ function SkillsPage({ user }) {
                 <span className="icon" style={{fontSize: '1.5rem'}}>
                   {item.fileType === 'pdf' ? '📄' : item.fileType === 'video' ? '🎥' : item.fileType === 'audio' ? '🎵' : item.fileType === 'image' ? '🖼️' : '📁'}
                 </span>
-                <a href={`http://localhost:5000${item.url}`} target="_blank" rel="noreferrer" style={{marginLeft: '1rem', color: '#4f46e5', fontWeight: 'bold', textDecoration: 'none'}}>
+                <a href={`${BASE_URL}${item.url}`} target="_blank" rel="noreferrer" style={{marginLeft: '1rem', color: '#4f46e5', fontWeight: 'bold', textDecoration: 'none'}}>
                   {item.name}
                 </a>
               </div>
